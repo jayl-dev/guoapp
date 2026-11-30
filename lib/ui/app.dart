@@ -313,7 +313,7 @@ class _DuanjuAppState extends State<DuanjuApp> with WidgetsBindingObserver {
   }
 
   Widget _application(LocalStore? store) {
-    final language = store?.language ?? 'zh';
+    final language = store?.language ?? 'en';
     if (applyLanguage(language)) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _rebuildAll());
     }

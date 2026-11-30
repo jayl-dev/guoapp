@@ -506,7 +506,7 @@ class LocalStore extends ChangeNotifier {
 
   String get language {
     final value = _settings['language'];
-    return _languages.contains(value) ? value as String : 'zh';
+    return _languages.contains(value) ? value as String : 'en';
   }
 
   bool get followSystemColor => _flag('followSystemColor', true);

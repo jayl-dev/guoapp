@@ -21,10 +21,6 @@ Download the APK from [Releases](../../releases). Most phones need the `arm64-v8
 
 Downloaded videos aren't part of the backup.
 
-### Sources
-
-This build doesn't bundle the 红果 (Hongguo) source. Install sources from **Mine › Modules › Online repository**.
-
 The original Chinese README follows below.
 
 ---

@@ -190,20 +190,38 @@ class DramaTile extends StatelessWidget {
     autofocus: autofocus,
     caption: [
       const SizedBox(height: 9),
-      _line(context, drama.title, titleStyle(context, watched: watched), 2),
-      const SizedBox(height: 4),
-      if (subtitle case final subtitle?)
-        _line(context, subtitle, subtitleStyle(context), 1)
-      else
+      if (subtitle case final subtitle?) ...[
+        _line(context, drama.title, titleStyle(context, watched: watched), 2),
+        const SizedBox(height: 4),
+        _line(context, subtitle, subtitleStyle(context), 1),
+      ] else
         TranslatedText(
           drama.title,
-          builder: (translation) =>
-              _line(context, translation, subtitleStyle(context), 1),
-          placeholder: _line(
-            context,
-            drama.category,
-            subtitleStyle(context),
-            1,
+          builder: (translation) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _line(
+                context,
+                drama.title,
+                titleStyle(context, watched: watched),
+                1,
+              ),
+              const SizedBox(height: 4),
+              _line(context, translation, subtitleStyle(context), 2),
+            ],
+          ),
+          placeholder: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _line(
+                context,
+                drama.title,
+                titleStyle(context, watched: watched),
+                2,
+              ),
+              const SizedBox(height: 4),
+              _line(context, drama.category, subtitleStyle(context), 1),
+            ],
           ),
         ),
     ],

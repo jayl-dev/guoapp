@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -10,6 +11,7 @@ final _chinese = RegExp(r'[\u4e00-\u9fff]');
 class ContentTranslation {
   final active = ValueNotifier(false);
   final downloadStarted = ValueNotifier<DateTime?>(null);
+  final revision = ValueNotifier(0);
   final _cache = <String, String>{};
   final _pending = <String, Future<String?>>{};
   final _models = OnDeviceTranslatorModelManager();
@@ -22,6 +24,12 @@ class ContentTranslation {
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
   String? cached(String text) => _cache[text.trim()];
+
+  String? lookup(String text) {
+    final hit = cached(text);
+    if (hit == null) unawaited(translate(text));
+    return hit;
+  }
 
   static const _languages = [
     TranslateLanguage.chinese,
@@ -85,6 +93,7 @@ class ContentTranslation {
       if (result.isEmpty || result == source) return null;
       _cache[source] = result;
       if (_cache.length > _cacheLimit) _cache.remove(_cache.keys.first);
+      revision.value++;
       return result;
     } catch (_) {
       return null;

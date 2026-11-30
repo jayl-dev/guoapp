@@ -15,8 +15,8 @@ Download the APK from [Releases](../../releases). Most phones need the `arm64-v8
 
 ### Moving your data from the original app
 
-1. In the original app: **我的 › 设置 › 诊断 › 导出备份** (Mine › Settings › Diagnostics › Export backup), then save the `.json` file.
-2. In this app: **Settings › Diagnostics › Restore backup**, then pick the file. If the backup has an admin password, you'll sign in with it afterwards.
+1. In the original app: **我的 › 设置 › 备份 › 导出备份** (Mine › Settings › Backup › Export backup; in versions before 2.0.5 it's under **设置 › 诊断**), then save the `.json` file.
+2. In this app: **Settings › Backup › Restore backup**, then pick the file. If the backup has an admin password, you'll sign in with it afterwards.
 3. Modules from the online repository can be reinstalled automatically after the restore. Modules you installed from a file or URL need to be installed again in **Mine › Modules › Manual**.
 
 Downloaded videos aren't part of the backup.

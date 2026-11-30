@@ -9,6 +9,7 @@ import '../../drama_details.dart';
 import '../../local_store.dart';
 import '../../models.dart';
 import '../widgets/cover_image.dart';
+import '../widgets/translated_text.dart';
 import 'poster_glow.dart';
 
 const _background = Color(0xFF101015);
@@ -592,6 +593,11 @@ class TelevisionDetailState extends State<TelevisionDetail> {
                   Colors.white,
                   FontWeight.w700,
                 ).copyWith(letterSpacing: 1),
+              ),
+              TranslatedText(
+                drama.title,
+                maxLines: 1,
+                style: _text(16, 24, const Color(0xFFC9C9D3)),
               ),
               const SizedBox(height: 6),
               Text.rich(

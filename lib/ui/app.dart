@@ -9,6 +9,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import '../app_build.dart';
 import '../app_device.dart';
 import '../app_language.dart';
+import '../content_translation.dart';
 import '../core_bridge.dart';
 import '../local_store.dart';
 import '../theme_color.dart';
@@ -287,6 +288,15 @@ class _DuanjuAppState extends State<DuanjuApp> with WidgetsBindingObserver {
   Widget _application(LocalStore? store) {
     if (applyLanguage(store?.language ?? 'zh')) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _rebuildAll());
+    }
+    final translating =
+        englishActive &&
+        ContentTranslation.supported &&
+        (store?.translateContent ?? false);
+    if (translating != contentTranslation.active.value) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => contentTranslation.active.value = translating,
+      );
     }
     _resetRoutes(store);
     final formFactor = switch (store?.displayMode) {

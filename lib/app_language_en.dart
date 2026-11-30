@@ -1184,4 +1184,10 @@ const englishTexts = <String, String>{
   '今天': 'Today',
   '昨天': 'Yesterday',
   '更早': 'Earlier',
+  '翻译站源内容': 'Translate source content',
+  '正在下载翻译模型…': 'Downloading translation model…',
+  '在标题和简介下方显示设备端翻译，首次开启需下载约 30 MB 翻译模型':
+      'Shows on-device translations under titles and synopses. The first time downloads a translation model of about 30 MB',
+  '翻译模型下载失败，请检查网络后重试':
+      'Translation model download failed. Check your network and try again',
 };

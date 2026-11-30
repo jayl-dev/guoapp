@@ -8,6 +8,7 @@ import '../theme/motion.dart';
 import 'cover_image.dart';
 import 'focus_ring.dart';
 import 'motion/motion_widgets.dart';
+import 'translated_text.dart';
 
 const _coverRadius = 12.0;
 
@@ -191,7 +192,20 @@ class DramaTile extends StatelessWidget {
       const SizedBox(height: 9),
       _line(context, drama.title, titleStyle(context, watched: watched), 2),
       const SizedBox(height: 4),
-      _line(context, subtitle ?? drama.category, subtitleStyle(context), 1),
+      if (subtitle case final subtitle?)
+        _line(context, subtitle, subtitleStyle(context), 1)
+      else
+        TranslatedText(
+          drama.title,
+          builder: (translation) =>
+              _line(context, translation, subtitleStyle(context), 1),
+          placeholder: _line(
+            context,
+            drama.category,
+            subtitleStyle(context),
+            1,
+          ),
+        ),
     ],
   );
 }

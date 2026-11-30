@@ -1030,7 +1030,14 @@ class _DetailPageState extends State<DetailPage> {
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-              child: Text(tag, style: TextStyle(fontSize: m.tag)),
+              child: TranslatedText(
+                tag,
+                builder: (translation) => Text(
+                  '$tag · $translation',
+                  style: TextStyle(fontSize: m.tag),
+                ),
+                placeholder: Text(tag, style: TextStyle(fontSize: m.tag)),
+              ),
             ),
           ),
       ],

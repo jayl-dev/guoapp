@@ -1,3 +1,34 @@
+# GuoApp — English Edition (fork)
+
+This is an unofficial fork of [Xanerix/guoapp](https://github.com/Xanerix/guoapp) (小果影视), adapted from the original work by [fish2018](https://github.com/fish2018). It adds an English interface and optional on-device translation of Chinese content. Everything else works the same as upstream.
+
+### What's different
+
+- **English interface**: the whole app UI is translated. Switch languages any time in **Settings › Appearance › Language** (Follow system / 简体中文 / English). This build starts in English.
+- **On-device content translation** (Android and iOS): turn on **Settings › Appearance › Translate source content** to see English under drama titles, category tabs, tags and synopses. It uses Google ML Kit and downloads a translation model of about 30 MB the first time. After that it works offline. The download goes through Google's servers and may not work in mainland China without a VPN. Machine translation of drama titles can be rough.
+- **Installs next to the original app**: the package name is `com.guoapp.app.en` and the app is called **EN 小果影视** with a green icon, so it doesn't replace an existing 小果影视 installation.
+- **No update checks or usage stats**: this build doesn't contact upstream's update or statistics servers.
+
+### Install (Android)
+
+Download the APK from [Releases](../../releases). Most phones need the `arm64-v8a` file.
+
+### Moving your data from the original app
+
+1. In the original app: **我的 › 设置 › 诊断 › 导出备份** (Mine › Settings › Diagnostics › Export backup), then save the `.json` file.
+2. In this app: **Settings › Diagnostics › Restore backup**, then pick the file. If the backup has an admin password, you'll sign in with it afterwards.
+3. Modules from the online repository can be reinstalled automatically after the restore. Modules you installed from a file or URL need to be installed again in **Mine › Modules › Manual**.
+
+Downloaded videos aren't part of the backup.
+
+### Sources
+
+This build doesn't bundle the 红果 (Hongguo) source. Install sources from **Mine › Modules › Online repository**.
+
+The original Chinese README follows below.
+
+---
+
 <div align="center">
 
 <img src="ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png" width="120" alt="小果影视图标">

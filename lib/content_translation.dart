@@ -9,11 +9,12 @@ final _chinese = RegExp(r'[\u4e00-\u9fff]');
 
 class ContentTranslation {
   final active = ValueNotifier(false);
-  final downloading = ValueNotifier(false);
+  final downloadStarted = ValueNotifier<DateTime?>(null);
   final _cache = <String, String>{};
   final _pending = <String, Future<String?>>{};
   final _models = OnDeviceTranslatorModelManager();
   OnDeviceTranslator? _translator;
+  Future<bool>? _download;
 
   static const _cacheLimit = 600;
 
@@ -22,14 +23,31 @@ class ContentTranslation {
 
   String? cached(String text) => _cache[text.trim()];
 
-  Future<bool> prepare() async {
+  static const _languages = [
+    TranslateLanguage.chinese,
+    TranslateLanguage.english,
+  ];
+
+  Future<bool> modelReady() async {
     if (!supported) return false;
-    downloading.value = true;
     try {
-      for (final language in [
-        TranslateLanguage.chinese,
-        TranslateLanguage.english,
-      ]) {
+      for (final language in _languages) {
+        if (!await _models.isModelDownloaded(language.bcpCode)) return false;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> prepare() =>
+      _download ??= _fetch().whenComplete(() => _download = null);
+
+  Future<bool> _fetch() async {
+    if (!supported) return false;
+    downloadStarted.value = DateTime.now();
+    try {
+      for (final language in _languages) {
         if (await _models.isModelDownloaded(language.bcpCode)) continue;
         if (!await _models.downloadModel(
           language.bcpCode,
@@ -42,7 +60,7 @@ class ContentTranslation {
     } catch (_) {
       return false;
     } finally {
-      downloading.value = false;
+      downloadStarted.value = null;
     }
   }
 

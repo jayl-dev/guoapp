@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../app_language.dart';
 import '../../content_translation.dart';
-import '../../core_bridge.dart';
 import '../../local_store.dart';
 import '../../theme_color.dart';
 import '../app_scope.dart';
@@ -11,6 +10,7 @@ import '../widgets/focus_ring.dart';
 import '../widgets/group_card.dart';
 import '../widgets/motion/motion_widgets.dart';
 import 'settings_rows.dart';
+import 'translation_tile.dart';
 
 Map<String, String> get themeModes => {
   'light': tr('浅色'),
@@ -75,24 +75,7 @@ class AppearanceSettings extends StatelessWidget {
             ),
             if (englishActive && ContentTranslation.supported) ...[
               const Divider(indent: 16, endIndent: 16),
-              ValueListenableBuilder(
-                valueListenable: contentTranslation.downloading,
-                builder: (context, downloading, _) => SwitchTile(
-                  title: tr('翻译站源内容'),
-                  subtitle: downloading
-                      ? tr('正在下载翻译模型…')
-                      : tr('在标题和简介下方显示设备端翻译，首次开启需下载约 30 MB 翻译模型'),
-                  value: store.translateContent,
-                  onChanged: downloading
-                      ? null
-                      : (value) => saveSetting(context, () async {
-                          if (value && !await contentTranslation.prepare()) {
-                            throw AppFailure(tr('翻译模型下载失败，请检查网络后重试'));
-                          }
-                          await store.setTranslateContent(value);
-                        }),
-                ),
-              ),
+              TranslationTile(store: store),
             ],
             const Divider(indent: 16, endIndent: 16),
             SettingsTile(

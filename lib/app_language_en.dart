@@ -1185,9 +1185,16 @@ const englishTexts = <String, String>{
   '昨天': 'Yesterday',
   '更早': 'Earlier',
   '翻译站源内容': 'Translate source content',
-  '正在下载翻译模型…': 'Downloading translation model…',
   '在标题和简介下方显示设备端翻译，首次开启需下载约 30 MB 翻译模型':
       'Shows on-device translations under titles and synopses. The first time downloads a translation model of about 30 MB',
   '翻译模型下载失败，请检查网络后重试':
       'Translation model download failed. Check your network and try again',
+  '翻译模型已就绪': 'Translation model ready',
+  '正在下载翻译模型': 'Downloading translation model',
+  '正在下载翻译模型（约 30 MB），已用时 {0}':
+      'Downloading translation model (about 30 MB), {0} elapsed',
+  '约 30 MB，用时取决于网络速度。下载完成后会自动开启翻译，可以先关闭此窗口。':
+      'About 30 MB; how long it takes depends on your network. Translation turns on automatically when it finishes, so you can close this window.',
+  '已用时 {0}': '{0} elapsed',
+  '后台下载': 'Run in background',
 };

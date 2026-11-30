@@ -16,6 +16,7 @@ class ContentTranslation {
   final _pending = <String, Future<String?>>{};
   final _models = OnDeviceTranslatorModelManager();
   OnDeviceTranslator? _translator;
+  Timer? _announcement;
   Future<bool>? _download;
 
   static const _cacheLimit = 600;
@@ -24,6 +25,12 @@ class ContentTranslation {
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
   String? cached(String text) => _cache[text.trim()];
+
+  void _announce() =>
+      _announcement ??= Timer(const Duration(milliseconds: 120), () {
+        _announcement = null;
+        revision.value++;
+      });
 
   String? lookup(String text) {
     final hit = cached(text);
@@ -93,7 +100,7 @@ class ContentTranslation {
       if (result.isEmpty || result == source) return null;
       _cache[source] = result;
       if (_cache.length > _cacheLimit) _cache.remove(_cache.keys.first);
-      revision.value++;
+      _announce();
       return result;
     } catch (_) {
       return null;
